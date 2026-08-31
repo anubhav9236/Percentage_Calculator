@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5568d8;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f4f4f4;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        #percentage {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 8px 0;
+        }
+
+        #grade {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        #error {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Percentage Calculator</h1>
+
+        <label>Total Marks</label>
+        <input type="number" id="totalMarks" placeholder="Enter total marks">
+
+        <label>Obtained Marks</label>
+        <input type="number" id="obtainedMarks" placeholder="Enter obtained marks">
+
+        <button onclick="calculatePercentage()">
+            Calculate
+        </button>
+
+        <p id="error"></p>
+
+        <div id="result">
+            <p>Your Percentage</p>
+            <div id="percentage"></div>
+            <div id="grade"></div>
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function calculatePercentage() {
+
+            // Input se values lena
+            let totalMarks = Number(document.getElementById("totalMarks").value);
+            let obtainedMarks = Number(document.getElementById("obtainedMarks").value);
+
+            let error = document.getElementById("error");
+            let result = document.getElementById("result");
+
+            // Validation
+            if (totalMarks <= 0 || obtainedMarks < 0) {
+
+                error.innerText = "Please enter valid marks!";
+                error.style.display = "block";
+                result.style.display = "none";
+
+                return;
+            }
+
+            if (obtainedMarks > totalMarks) {
+
+                error.innerText = "Obtained marks cannot be greater than total marks!";
+                error.style.display = "block";
+                result.style.display = "none";
+
+                return;
+            }
+
+            // Error hide
+            error.style.display = "none";
+
+            // Percentage calculate
+            let percentage = (obtainedMarks / totalMarks) * 100;
+
+            // Grade calculate
+            let grade;
+
+            if (percentage >= 90) {
+                grade = "Grade: A+";
+            }
+            else if (percentage >= 80) {
+                grade = "Grade: A";
+            }
+            else if (percentage >= 70) {
+                grade = "Grade: B";
+            }
+            else if (percentage >= 60) {
+                grade = "Grade: C";
+            }
+            else if (percentage >= 50) {
+                grade = "Grade: D";
+            }
+            else if (percentage >= 40) {
+                grade = "Grade: E";
+            }
+            else {
+                grade = "Grade: F";
+            }
+
+            // Result show
+            document.getElementById("percentage").innerText =
+                percentage.toFixed(2) + "%";
+
+            document.getElementById("grade").innerText = grade;
+
+            result.style.display = "block";
+        }
+
+    </script>
+
+</body>
+</html>
